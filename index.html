@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel de Entregas | Monitoramento Operacional</title>
+  <meta name="description" content="Dashboard operacional de monitoramento de entregas, atrasos, transportadoras e regiões." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- Alertas automáticos -->
+    <section id="alertas" class="alert-strip" aria-label="Alertas operacionais"></section>
+
+    <!-- Indicadores -->
+    <section class="section" aria-label="Indicadores gerais">
+      <div class="section-head">
+        <h2>Indicadores gerais</h2>
+        <span class="section-sub">Visão consolidada do período</span>
+      </div>
+      <div id="kpis" class="kpi-grid"></div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="section" aria-label="Filtros">
+      <div class="filters">
+        <div class="filter-field">
+          <label for="f-transportadora">Transportadora</label>
+          <select id="f-transportadora"></select>
+        </div>
+        <div class="filter-field">
+          <label for="f-regiao">Região</label>
+          <select id="f-regiao"></select>
+        </div>
+        <div class="filter-field">
+          <label for="f-situacao">Situação</label>
+          <select id="f-situacao">
+            <option value="todas">Todas</option>
+            <option value="atrasada">Somente atrasadas</option>
+            <option value="no-prazo">Somente no prazo</option>
+          </select>
+        </div>
+        <button id="f-limpar" type="button" class="btn-clear">Limpar filtros</button>
+      </div>
+    </section>
+
+    <!-- Gráficos -->
+    <section class="section grid-2" aria-label="Comparações">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Comparação entre transportadoras</h3>
+          <span class="panel-sub">Entregas no prazo x atrasadas</span>
+        </div>
+        <div id="chart-transportadora" class="chart-stack"></div>
+        <div class="legend">
+          <span class="legend-item"><i class="sw sw-ok"></i> No prazo</span>
+          <span class="legend-item"><i class="sw sw-late"></i> Atrasadas</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Análise por região</h3>
+          <span class="panel-sub">Entregas atrasadas por região</span>
+        </div>
+        <div id="chart-regiao" class="chart-bars"></div>
+      </div>
+    </section>
+
+    <!-- Ranking de problemas -->
+    <section class="section" aria-label="Priorização de problemas">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Priorização &mdash; maiores problemas operacionais</h3>
+          <span class="panel-sub">Ordenado por dias de atraso</span>
+        </div>
+        <div id="ranking" class="ranking"></div>
+      </div>
+    </section>
+
+    <!-- Tabela dinâmica -->
+    <section class="section" aria-label="Tabela de entregas">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Entregas</h3>
+          <div class="table-tools">
+            <span id="tabela-contagem" class="panel-sub"></span>
+            <div class="sort-control">
+              <label for="f-ordenar">Ordenar por</label>
+              <select id="f-ordenar">
+                <option value="atraso-desc">Maior atraso</option>
+                <option value="atraso-asc">Menor atraso</option>
+                <option value="id_entrega-asc">ID (crescente)</option>
+                <option value="id_entrega-desc">ID (decrescente)</option>
+                <option value="transportadora-asc">Transportadora (A-Z)</option>
+                <option value="regiao-asc">Região (A-Z)</option>
+                <option value="prazo_dias-desc">Prazo (maior)</option>
+                <option value="dias_reais-desc">Dias reais (maior)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Transportadora</th>
+                <th>Região</th>
+                <th class="num">Prazo (dias)</th>
+                <th class="num">Real (dias)</th>
+                <th class="num">Atraso</th>
+                <th>Situação</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Painel operacional de entregas &mdash; dados de amostra (10 registros)</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
